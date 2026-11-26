@@ -233,7 +233,10 @@ def sc_mine(w, h):
     d.polygon([(0, h), (0, h * 0.45), (w * 0.45, h * 0.18), (w, h * 0.5), (w, h)], fill=(38, 58, 44))
     d.polygon([(w * 0.38, h * 0.98), (w * 0.46, h * 0.52), (w * 0.62, h * 0.52), (w * 0.68, h * 0.98)],
               fill=(20, 16, 12))  # mine mouth
-    d.arc([w * 0.30, h * 0.62, w * 0.78, h * 1.05], start=180, end=270, fill=(120, 170, 220), width=3)
+    d.rounded_rectangle([w * 0.40, h * 0.90, w * 0.70, h * 0.99], radius=4,
+                        fill=(70, 120, 170))  # floodwater pool
+    d.line([(w * 0.43, h * 0.945), (w * 0.52, h * 0.945)], fill=(140, 190, 225), width=2)
+    d.line([(w * 0.56, h * 0.945), (w * 0.66, h * 0.945)], fill=(140, 190, 225), width=2)
     for fx in (0.16, 0.80):  # rescuers with lamps
         x = w * fx
         d.ellipse([x - 4, h * 0.66, x + 4, h * 0.66 + 8], fill=(250, 220, 130))
@@ -320,8 +323,8 @@ def sc_factory(w, h):
         d.rectangle([w * (0.16 + k * 0.14), h * 0.62, w * (0.24 + k * 0.14), h * 0.76],
                     fill=(240, 210, 130))
     # closure sign
-    d.ellipse([w * 0.80, h * 0.52, w * 0.97, h * 0.52 + (w * 0.17) * h / w], outline=RED, width=4)
-    d.line([(w * 0.83, h * 0.78), (w * 0.94, h * 0.56)], fill=RED, width=4)
+    d.ellipse([w * 0.79, h * 0.50, w * 0.93, h * 0.50 + (w * 0.14) * h / w], outline=RED, width=3)
+    d.line([(w * 0.815, h * 0.71), (w * 0.905, h * 0.53)], fill=RED, width=3)
     return img
 
 
@@ -466,12 +469,12 @@ LEADS = [
      "Kyiv: 100,000+ tonnes of grain aboard two foreign cargo ships hit overnight."),
     ("ebola", "CONGO EBOLA CASES PASS 12,000",
      "5,904 dead; the Bundibugyo strain has no approved vaccine or cure."),
-    ("markets", "ASIA BOUNCES AS WALL STREET SITS OUT THANKSGIVING",
-     "Nikkei +0.9% to 57,499, Kospi +0.3% as AI dip-buyers return; US markets shut."),
+    ("markets", "ASIA BOUNCES AS WALL STREET SITS OUT",
+     "Nikkei +0.9% to 57,499, Kospi +0.3% as AI dip-buyers return; US shut for Thanksgiving."),
 ]
 
 PANELS = [
-    ("riyadh", "SAUDI DEFENCES DOWN TWO MISSILES OVER RIYADH",
+    ("riyadh", "TWO HOUTHI MISSILES DOWNED OVER RIYADH",
      "Coalition says two Houthi missiles were destroyed early Thu."),
     ("refinery", "BLAST AND FIRE AT BANGKOK REFINERY",
      "Nine hurt as Bangchak halts its 120,000-barrel-a-day plant."),
@@ -483,9 +486,9 @@ PANELS = [
      "US chip rules delay Z.AI and Moonshot's next AI models."),
     ("kremlin", "KREMLIN: KYIV IS WIDENING THE WAR",
      "Moscow protests Kyiv strikes in the Mediterranean and Baltic."),
-    ("gavel", "ROMANIA CHARGES FAR-RIGHT LEADER SIMION",
+    ("gavel", "ROMANIA CHARGES SIMION, FAR-RIGHT CHIEF",
      "Prosecutors: he incited violence against election officials."),
-    ("flags", "PAKISTAN HOSTS SAUDI–TÜRKIYE PACT TALKS",
+    ("flags", "SAUDI–TÜRKIYE PACT TALKS IN PAKISTAN",
      "Defence-pact partners meet in Islamabad on Nov 27–28."),
     ("factory", "ITALY ASKS BERLIN TO SAVE HENKEL PLANT",
      "Rome wants Germany to halt the Ferentino closure; 102 jobs."),
@@ -544,8 +547,8 @@ def main():
 
     # ---- masthead
     center(d, cx, 14, "T H E   W O R L D   I N   O N E   D A Y", F(SANS_BOLD, 14), NAVY)
-    fit_or_warn(d, "THURSDAY 26 NOVEMBER 2026", F(SERIF_BLACK, 62), W - 2 * M, "date")
-    center(d, cx, 36, "THURSDAY 26 NOVEMBER 2026", F(SERIF_BLACK, 62), INK)
+    fit_or_warn(d, "THURSDAY 26 NOVEMBER 2026", F(SERIF_BLACK, 59), W - 2 * M, "date")
+    center(d, cx, 36, "THURSDAY 26 NOVEMBER 2026", F(SERIF_BLACK, 59), INK)
     sub = "GRAIN SHIPS HIT AT ODESA · EBOLA PASSES 12,000 IN CONGO · ASIA BOUNCES BACK"
     fit_or_warn(d, sub, F(SANS_BOLD, 17), W - 2 * M, "sub-headline")
     center(d, cx, 108, sub, F(SANS_BOLD, 17), RED)
@@ -616,9 +619,8 @@ def main():
     off = tw(d, "DATE CHECK — SET ASIDE AS OTHER DAYS' NEWS:  ", F(SANS_BOLD, 9))
     block(d, M + off, 982, DATE_CHECK, F(SANS, 9), W - 2 * M - off, 11, 2, MUTED,
           "date check")
-    key = ("Certainty key: ● drawn from several reports  ● one wire's report  "
-           "● an official claim, not verified — every story dated Thu 26 Nov 2026 · "
-           "full sourcing in SOURCES.md")
+    key = ("Certainty: panel wording shows its basis — several reports, one wire, or an "
+           "official claim — every story dated Thu 26 Nov 2026 · full sourcing in SOURCES.md")
     fit_or_warn(d, key, F(SANS, 8), W - 2 * M, "footer")
     put(d, (M, 1010), key, F(SANS, 8), MUTED)
 
